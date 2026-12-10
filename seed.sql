@@ -81,36 +81,7 @@ INSERT INTO recruiters (recruiter_id, company_name, job_title, industry) VALUES
   (30, 'CampusKart',      'Founder',            'E-Commerce');
 
 -- ----------------------------------------------------------------------------
--- 4. COMPANY PROFILES & MANAGERS (10 profiles, 12 managers)
--- ----------------------------------------------------------------------------
-INSERT INTO company_profiles (company_id, recruiter_id, company_name, company_address, instagram_handle, company_email, about_text) VALUES
-  (1,  21, 'Spy Tech',         'SCO 42, Sector 17, Chandigarh',       '@spytech.official',   'careers@spytech.example',    'Spy Tech builds modern web and database products with student developers.'),
-  (2,  22, 'PixelCraft Studio','Plot 18, IT Park, Mohali',            '@pixelcraft.in',     'hello@pixelcraft.example',   'Boutique UI/UX studio crafting design systems for early-stage startups.'),
-  (3,  23, 'CloudNest Labs',   'QuarkCity, Phase 8B, Mohali',         '@cloudnestlabs',     'jobs@cloudnest.example',     'Cloud infrastructure and DevOps automation team hiring student engineers.'),
-  (4,  24, 'EduFlow Systems',  'Sector 34A, Chandigarh',              '@eduflow.in',        'talent@eduflow.example',     'Interactive learning tools built for Indian college campuses.'),
-  (5,  25, 'FinPulse',         'Elante Office Suites, Chandigarh',    NULL,                 'hr@finpulse.example',        'Personal finance tracking and micro-savings platform for students.'),
-  (6,  26, 'GreenBite Cafe',   'Jansla Road, Rajpura, Punjab',        '@greenbite.rajpura', 'team@greenbite.example',     'Student-friendly specialty coffee and healthy bowls near Chitkara.'),
-  (7,  27, 'NovaLabs AI',      'Sector 67, Mohali',                   '@novalabs.ai',       'careers@novalabs.example',   'Applied AI workflows, data labeling, and lightweight web tooling.'),
-  (8,  28, 'CraftMedia',       'Sector 22B, Chandigarh',              '@craftmedia.studio', 'work@craftmedia.example',    'Digital storytelling, reels editing, and campus brand campaigns.'),
-  (9,  29, 'DataGrid Co',      'Phase 7, Industrial Area, Mohali',    NULL,                 'dbjobs@datagrid.example',    'SQL optimization, ETL pipelines, and BI reporting consultancy.'),
-  (10, 30, 'CampusKart',       'Rajpura Town, Punjab',                '@campuskart.app',    'founders@campuskart.example','Hyperlocal student marketplace for books, gadgets, and rentals.');
-
-INSERT INTO company_managers (company_id, manager_name, manager_email) VALUES
-  (1,  'Gurpreet Singh', 'gurpreet@tech.example'),
-  (1,  'Harman Gill',    'harman@spytech.example'),
-  (2,  'Neha Khanna',    'neha@pixelcraft.example'),
-  (3,  'Arjun Sethi',    'arjun@cloudnest.example'),
-  (4,  'Simran Sandhu',  'simran@eduflow.example'),
-  (5,  'Rajeev Menon',   'rajeev@finpulse.example'),
-  (6,  'Pooja Hegde',    'pooja@greenbite.example'),
-  (7,  'Vivek Oberoi',   'vivek@novalabs.example'),
-  (8,  'Komal Preet',    'komal@craftmedia.example'),
-  (9,  'Sameer Tiwari',  'sameer@datagrid.example'),
-  (10, 'Anjali Verma',   'anjali@campuskart.example'),
-  (10, 'Ritesh Sharma',  'ritesh@campuskart.example');
-
--- ----------------------------------------------------------------------------
--- 5. STUDENT SKILLS (25 rows) & PROJECTS (20 rows)
+-- 4. STUDENT SKILLS (25 rows)
 -- ----------------------------------------------------------------------------
 INSERT INTO student_skills (student_id, skill_name) VALUES
   (1, 'React'), (1, 'JavaScript'), (1, 'CSS'), (1, 'SQL'),
@@ -123,30 +94,8 @@ INSERT INTO student_skills (student_id, skill_name) VALUES
   (8, 'Copywriting'), (9, 'Python'), (10, 'Excel'),
   (11, 'IoT'), (12, 'Playwright'), (13, 'SQL');
 
-INSERT INTO student_projects (student_id, title, stack, description, repo_url, live_url) VALUES
-  (1,  'Campus Event Finder',    'React · REST API',         'Responsive student event discovery app with filters.', 'https://github.com/demo/events', NULL),
-  (1,  'Cafe Ordering UI',       'HTML · CSS · JS',          'Mobile-first ordering flow for quick pickups.',     NULL, NULL),
-  (2,  'Study Planner',          'Figma · UX Research',      'Clean weekly planner concept for college classes.', NULL, 'https://figma.com/demo1'),
-  (3,  'Interview Pattern Notes','JavaScript · Markdown',    'Curated coding patterns for campus placements.',    'https://github.com/demo/patterns', NULL),
-  (4,  'Campus Creator Guide',   'Canva · Content',          'Starter handbook for student personal branding.',   NULL, NULL),
-  (5,  'REST Auth Boilerplate',  'Node.js · MySQL',          'JWT authentication API with role guards.',        'https://github.com/demo/auth', NULL),
-  (6,  'Design Token Kit',       'Figma · CSS Variables',    'Accessible light/dark color system for web apps.',  NULL, NULL),
-  (7,  'Query Profiler',         'MySQL · Node.js',          'Explain-plan visualizer for slow SQL queries.',     'https://github.com/demo/profiler', NULL),
-  (8,  'Startup Newsletter',     'Notion · Substack',        'Weekly campus startup digest reaching 800 readers.',NULL, NULL),
-  (9,  'Attendance Tracker',     'Python · SQLite',          'Automated CLI attendance analytics tool.',          'https://github.com/demo/att', NULL),
-  (10, 'Budget Sheet Pro',       'Excel · Formulas',         'Monthly hostel expense tracker template.',          NULL, NULL),
-  (11, 'Smart Lab Monitor',      'ESP32 · React',            'Live temperature and power dashboard.',             'https://github.com/demo/iot', NULL),
-  (12, 'E2E Test Suite',         'Playwright · JS',          'Automated checkout regression suite.',              'https://github.com/demo/e2e', NULL),
-  (13, 'Library DBMS',           'MySQL 8 · Triggers',       'Normalized library management SQL schema.',         'https://github.com/demo/libdb', NULL),
-  (14, 'Micro-Animation Pack',   'Figma · Lottie',           '20 lightweight onboarding animations.',             NULL, NULL),
-  (15, 'Hostel Mess Menu App',   'React Native · Vite',      'Daily menu voting and feedback app.',               'https://github.com/demo/mess', NULL),
-  (16, 'Docker Compose Starter', 'Docker · Nginx',           'Multi-container dev stack for student teams.',      'https://github.com/demo/docker', NULL),
-  (17, 'DSA Sheet Tracker',      'React · LocalStorage',     'Progress tracker for 150 interview problems.',    'https://github.com/demo/dsa', NULL),
-  (18, 'SEO Audit Checklist',    'Google Analytics · Docs',  'On-page SEO audit framework for small stores.',     NULL, NULL),
-  (19, 'A11y Component Kit',     'React · ARIA',             'Keyboard-navigable modal and tab components.',      'https://github.com/demo/a11y', NULL);
-
 -- ----------------------------------------------------------------------------
--- 6. JOBS (20 rows)
+-- 5. JOBS (20 rows)
 -- ----------------------------------------------------------------------------
 INSERT INTO jobs (job_id, recruiter_id, title, work_type, location, hours_per_week, pay_rate, vacancies, description, status) VALUES
   (1,  21, 'Frontend Developer',        'Hybrid',  'Village Jansla, near Chitkara University', '15-20 hours', 250.00, 1, 'Develop frontend UI using React and AI tools with clean design sense.', 'Active'),
@@ -201,16 +150,7 @@ INSERT INTO applications (application_id, job_id, student_id, status, auto_rejec
   (25, 20, 11, 'Rejected', TRUE,  'All vacancies filled', TRUE);
 
 -- ----------------------------------------------------------------------------
--- 8. SAVED JOBS & RECENTLY VIEWED JOBS
--- ----------------------------------------------------------------------------
-INSERT INTO saved_jobs (student_id, job_id) VALUES
-  (1, 2), (1, 3), (1, 7), (2, 4), (3, 13), (5, 17), (6, 3), (7, 17), (12, 10), (13, 2);
-
-INSERT INTO recently_viewed_jobs (student_id, job_id) VALUES
-  (1, 1), (1, 2), (1, 7), (2, 3), (3, 1), (5, 2), (7, 17), (13, 2);
-
--- ----------------------------------------------------------------------------
--- 9. SKILL SESSIONS (20 rows)
+-- 6. SKILL SESSIONS (20 rows)
 -- ----------------------------------------------------------------------------
 INSERT INTO skill_sessions (session_id, host_student_id, title, topic, level, schedule_time, duration_minutes, seats, fee_inr, color_tag, description, meeting_link) VALUES
   (101, 1,  'React hooks, made practical',      'Development', 'Intermediate', 'Wednesday · 5:00 PM', 60,  3, 99,  'teal',  'Build a counter and learn useState, useEffect, and custom hooks.', ''),
@@ -235,7 +175,7 @@ INSERT INTO skill_sessions (session_id, host_student_id, title, topic, level, sc
   (120, 20, 'AI Workflows for Productivity',    'Career',      'All levels',   'Saturday · 7:00 PM',  45,  10, 59, 'coral', 'Use AI assistants effectively for research and code reviews.', '');
 
 -- ----------------------------------------------------------------------------
--- 10. SESSION BOOKINGS (22 rows) & REFUNDS (4 rows)
+-- 7. SESSION BOOKINGS (22 rows)
 -- ----------------------------------------------------------------------------
 INSERT INTO session_bookings (booking_id, session_id, student_id, booking_status, razorpay_payment_id, amount_paid) VALUES
   (501, 101, 2,  'Booked',    'pay_demo_501', 99.00),
@@ -260,34 +200,3 @@ INSERT INTO session_bookings (booking_id, session_id, student_id, booking_status
   (520, 103, 7,  'Cancelled', 'pay_demo_520', 199.00),
   (521, 105, 12, 'Cancelled', 'pay_demo_521', 149.00),
   (522, 113, 18, 'Cancelled', 'pay_demo_522', 89.00);
-
-INSERT INTO session_refunds (refund_id, booking_id, amount, status, expected_arrival) VALUES
-  ('rfnd_demo_001', 519, 99.00,  'Completed',  '2-3 working days'),
-  ('rfnd_demo_002', 520, 199.00, 'Processing', '2-3 working days'),
-  ('rfnd_demo_003', 521, 149.00, 'Processing', '2-3 working days'),
-  ('rfnd_demo_004', 522, 89.00,  'Completed',  '2-3 working days');
-
--- ----------------------------------------------------------------------------
--- 11. NOTIFICATIONS (20 rows)
--- ----------------------------------------------------------------------------
-INSERT INTO notifications (recipient_user_id, title, body, type, is_read) VALUES
-  (1,  'Welcome to Kairos',       'Complete your portfolio to stand out to local recruiters.', 'portfolio', TRUE),
-  (1,  'Meeting link published',  'Meeting link is ready for Figma for first portfolios.',      'session',   FALSE),
-  (2,  'Application accepted',    'Your application for UI/UX Design Intern was accepted.',     'application', FALSE),
-  (3,  'Application accepted',    'Your application for Frontend Developer was accepted.',      'application', TRUE),
-  (4,  'Application accepted',    'Your application for Campus Ambassador Lead was accepted.',  'application', FALSE),
-  (5,  'Session booked',          'Payment successful — ₹149 paid for SQL Joins & Query Tuning.', 'session', FALSE),
-  (6,  'Refund initiated',        'Your ₹99 refund (rfnd_demo_001) has been completed.',        'session',   TRUE),
-  (7,  'Refund processing',       'Your ₹199 refund will arrive in 2-3 working hours.',         'session',   FALSE),
-  (8,  'Application accepted',    'Your application for Social Media Reel Creator was accepted.', 'application', FALSE),
-  (9,  'Application accepted',    'Your application for Python Data Annotator was accepted.',   'application', TRUE),
-  (11, 'Application update',      'All vacancies for Marketplace Support Rep have been filled.', 'application', FALSE),
-  (12, 'Application accepted',    'Your application for FinTech QA Tester was accepted.',       'application', FALSE),
-  (14, 'Application update',      'Your application for UI/UX Design Intern was not accepted.', 'application', TRUE),
-  (15, 'Application update',      'All vacancies for Python Data Annotator have been filled.',  'application', FALSE),
-  (16, 'Application accepted',    'Your application for Junior Cloud Support was accepted.',    'application', FALSE),
-  (17, 'Application accepted',    'Your application for React Curriculum Assistant was accepted.','application', FALSE),
-  (19, 'Application accepted',    'Your application for Marketplace Support Rep was accepted.', 'application', TRUE),
-  (21, 'New application received','Rahul Sharma applied for Frontend Developer.',               'application', FALSE),
-  (22, 'New application received','Priya Nair applied for UI/UX Design Intern.',                'application', FALSE),
-  (27, 'All Vacancies Filled',    'Python Data Annotator reached 0 vacancies and auto-paused.', 'application', TRUE);

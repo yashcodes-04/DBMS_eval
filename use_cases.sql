@@ -122,14 +122,6 @@ BEGIN
       status = IF(vacancies - 1 = 0, 'Paused', status)
   WHERE job_id = v_job_id;
 
-  INSERT INTO notifications (recipient_user_id, title, body, type)
-  VALUES (
-    v_student_id,
-    'Application accepted',
-    CONCAT('Your application for ', v_job_title, ' was accepted.'),
-    'application'
-  );
-
   COMMIT;
 
   SELECT application_id, job_id, student_id, status
@@ -193,22 +185,14 @@ BEGIN
   SET seats = seats - 1
   WHERE session_id = p_session_id;
 
-  INSERT INTO notifications (recipient_user_id, title, body, type)
-  VALUES (
-    p_student_id,
-    'Session booked',
-    CONCAT('Payment successful — ₹', v_fee, ' paid for ', v_title, '.'),
-    'session'
-  );
-
   COMMIT;
 END$$
 
 -- ============================================================================
--- USE CASE 5: Stored Procedure — Cancel Booking & Initiate Refund
--- Concept: Stored Procedure + Meeting Link Lock Check + Refund Generation
+-- USE CASE 5: Stored Procedure — Cancel Booking & Compute Refund Eligibility
+-- Concept: Stored Procedure + Meeting Link Lock Check + Seat Restoration
 -- Problem Statement: Allow a learner to cancel an active booking only if the
--- host has not provided a meeting link yet; restore 1 seat and create a refund.
+-- host has not provided a meeting link yet; restore 1 seat and return refund details.
 -- ============================================================================
 CREATE PROCEDURE sp_cancel_skill_booking(
   IN p_student_id BIGINT UNSIGNED,
@@ -218,7 +202,6 @@ BEGIN
   DECLARE v_booking_id   BIGINT UNSIGNED;
   DECLARE v_amount_paid  DECIMAL(10, 2);
   DECLARE v_meeting_link VARCHAR(500);
-  DECLARE v_refund_id    VARCHAR(40);
 
   DECLARE EXIT HANDLER FOR SQLEXCEPTION
   BEGIN
@@ -251,15 +234,12 @@ BEGIN
   SET seats = seats + 1
   WHERE session_id = p_session_id;
 
-  IF v_amount_paid > 0 THEN
-    SET v_refund_id = CONCAT('rfnd_', SUBSTRING(REPLACE(UUID(), '-', ''), 1, 10));
-    INSERT INTO session_refunds (refund_id, booking_id, amount, status, expected_arrival)
-    VALUES (v_refund_id, v_booking_id, v_amount_paid, 'Processing', '2-3 working days');
-  END IF;
-
   COMMIT;
 
-  SELECT v_booking_id AS booking_id, v_refund_id AS refund_id, v_amount_paid AS refund_amount, '2-3 working days' AS expected_arrival;
+  SELECT v_booking_id AS booking_id,
+         'Cancelled' AS booking_status,
+         v_amount_paid AS refundable_amount,
+         IF(v_amount_paid > 0, '2-3 working days', 'N/A') AS expected_arrival;
 END$$
 
 -- ============================================================================
@@ -374,11 +354,11 @@ DELIMITER ;
 SELECT 'users'            AS table_name, COUNT(*) AS row_count FROM users
 UNION ALL SELECT 'students',             COUNT(*) FROM students
 UNION ALL SELECT 'recruiters',           COUNT(*) FROM recruiters
+UNION ALL SELECT 'student_skills',       COUNT(*) FROM student_skills
 UNION ALL SELECT 'jobs',                 COUNT(*) FROM jobs
 UNION ALL SELECT 'applications',         COUNT(*) FROM applications
 UNION ALL SELECT 'skill_sessions',       COUNT(*) FROM skill_sessions
-UNION ALL SELECT 'session_bookings',     COUNT(*) FROM session_bookings
-UNION ALL SELECT 'notifications',        COUNT(*) FROM notifications;
+UNION ALL SELECT 'session_bookings',     COUNT(*) FROM session_bookings;
 
 -- 8B. Active jobs with company profile & applicant count (INNER + LEFT JOIN + GROUP BY)
 SELECT j.job_id, j.title, r.company_name, j.work_type, j.pay_rate, j.vacancies,

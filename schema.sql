@@ -54,39 +54,7 @@ CREATE TABLE recruiters (
 ) ENGINE=InnoDB;
 
 -- ----------------------------------------------------------------------------
--- 4. COMPANY PROFILES (1:1 with RECRUITERS)
--- ----------------------------------------------------------------------------
-CREATE TABLE company_profiles (
-  company_id       BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  recruiter_id     BIGINT UNSIGNED NOT NULL,
-  company_name     VARCHAR(150) NOT NULL,
-  company_address  VARCHAR(255) NOT NULL,
-  instagram_handle VARCHAR(80)  NULL,
-  company_email    VARCHAR(160) NOT NULL,
-  about_text       TEXT NOT NULL,
-  submitted_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT uq_company_recruiter UNIQUE (recruiter_id),
-  CONSTRAINT fk_company_recruiter
-    FOREIGN KEY (recruiter_id) REFERENCES recruiters(recruiter_id)
-    ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB;
-
--- ----------------------------------------------------------------------------
--- 5. COMPANY MANAGERS (Weak/Child Entity of COMPANY_PROFILES, 1:N)
--- ----------------------------------------------------------------------------
-CREATE TABLE company_managers (
-  manager_id    BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  company_id    BIGINT UNSIGNED NOT NULL,
-  manager_name  VARCHAR(120) NOT NULL,
-  manager_email VARCHAR(160) NOT NULL,
-  CONSTRAINT uq_company_manager_email UNIQUE (company_id, manager_email),
-  CONSTRAINT fk_manager_company
-    FOREIGN KEY (company_id) REFERENCES company_profiles(company_id)
-    ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB;
-
--- ----------------------------------------------------------------------------
--- 6. STUDENT SKILLS (1NF Atomic Multi-Valued Attribute Resolution, 1:N)
+-- 4. STUDENT SKILLS (1NF Atomic Multi-Valued Attribute Resolution, 1:N)
 -- ----------------------------------------------------------------------------
 CREATE TABLE student_skills (
   skill_id   BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -98,24 +66,9 @@ CREATE TABLE student_skills (
     ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- ----------------------------------------------------------------------------
--- 7. STUDENT PROJECTS (1:N with STUDENTS)
--- ----------------------------------------------------------------------------
-CREATE TABLE student_projects (
-  project_id  BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  student_id  BIGINT UNSIGNED NOT NULL,
-  title       VARCHAR(150) NOT NULL,
-  stack       VARCHAR(160) NOT NULL,
-  description TEXT NOT NULL,
-  repo_url    VARCHAR(400) NULL,
-  live_url    VARCHAR(400) NULL,
-  CONSTRAINT fk_project_student
-    FOREIGN KEY (student_id) REFERENCES students(student_id)
-    ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB;
 
 -- ----------------------------------------------------------------------------
--- 8. JOBS (1:N with RECRUITERS)
+-- 5. JOBS (1:N with RECRUITERS)
 -- ----------------------------------------------------------------------------
 CREATE TABLE jobs (
   job_id         BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -137,7 +90,7 @@ CREATE TABLE jobs (
 ) ENGINE=InnoDB;
 
 -- ----------------------------------------------------------------------------
--- 9. APPLICATIONS (M:N Resolution between JOBS & STUDENTS)
+-- 6. APPLICATIONS (M:N Resolution between JOBS & STUDENTS)
 -- ----------------------------------------------------------------------------
 CREATE TABLE applications (
   application_id      BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -157,40 +110,9 @@ CREATE TABLE applications (
     ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- ----------------------------------------------------------------------------
--- 10. SAVED JOBS (M:N Bookmark Table)
--- ----------------------------------------------------------------------------
-CREATE TABLE saved_jobs (
-  student_id BIGINT UNSIGNED NOT NULL,
-  job_id     BIGINT UNSIGNED NOT NULL,
-  saved_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (student_id, job_id),
-  CONSTRAINT fk_saved_student
-    FOREIGN KEY (student_id) REFERENCES students(student_id)
-    ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT fk_saved_job
-    FOREIGN KEY (job_id) REFERENCES jobs(job_id)
-    ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB;
 
 -- ----------------------------------------------------------------------------
--- 11. RECENTLY VIEWED JOBS (M:N History Table)
--- ----------------------------------------------------------------------------
-CREATE TABLE recently_viewed_jobs (
-  student_id BIGINT UNSIGNED NOT NULL,
-  job_id     BIGINT UNSIGNED NOT NULL,
-  viewed_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (student_id, job_id),
-  CONSTRAINT fk_recent_student
-    FOREIGN KEY (student_id) REFERENCES students(student_id)
-    ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT fk_recent_job
-    FOREIGN KEY (job_id) REFERENCES jobs(job_id)
-    ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB;
-
--- ----------------------------------------------------------------------------
--- 12. SKILL SESSIONS (Peer-to-Peer Workshops Hosted by Students, 1:N)
+-- 7. SKILL SESSIONS (Peer-to-Peer Workshops Hosted by Students, 1:N)
 -- ----------------------------------------------------------------------------
 CREATE TABLE skill_sessions (
   session_id       BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -215,7 +137,7 @@ CREATE TABLE skill_sessions (
 ) ENGINE=InnoDB;
 
 -- ----------------------------------------------------------------------------
--- 13. SESSION BOOKINGS (Students Booking Skill Sessions, 1:N)
+-- 8. SESSION BOOKINGS (Students Booking Skill Sessions, 1:N)
 -- ----------------------------------------------------------------------------
 CREATE TABLE session_bookings (
   booking_id          BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -231,38 +153,5 @@ CREATE TABLE session_bookings (
     ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT fk_booking_student
     FOREIGN KEY (student_id) REFERENCES students(student_id)
-    ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB;
-
--- ----------------------------------------------------------------------------
--- 14. SESSION REFUNDS (1:0..1 with SESSION_BOOKINGS)
--- ----------------------------------------------------------------------------
-CREATE TABLE session_refunds (
-  refund_id        VARCHAR(40) PRIMARY KEY,
-  booking_id       BIGINT UNSIGNED NOT NULL,
-  amount           DECIMAL(10, 2) NOT NULL,
-  status           ENUM('Processing', 'Completed') NOT NULL DEFAULT 'Processing',
-  expected_arrival VARCHAR(80) NOT NULL DEFAULT '2-3 working days',
-  created_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT uq_refund_booking UNIQUE (booking_id),
-  CONSTRAINT chk_refund_amount CHECK (amount > 0),
-  CONSTRAINT fk_refund_booking
-    FOREIGN KEY (booking_id) REFERENCES session_bookings(booking_id)
-    ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB;
-
--- ----------------------------------------------------------------------------
--- 15. NOTIFICATIONS (1:N with USERS Supertype)
--- ----------------------------------------------------------------------------
-CREATE TABLE notifications (
-  notification_id   BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  recipient_user_id BIGINT UNSIGNED NOT NULL,
-  title             VARCHAR(160) NOT NULL,
-  body              TEXT NOT NULL,
-  type              ENUM('application', 'session', 'portfolio', 'system') NOT NULL DEFAULT 'system',
-  is_read           BOOLEAN NOT NULL DEFAULT FALSE,
-  created_at        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_notification_user
-    FOREIGN KEY (recipient_user_id) REFERENCES users(user_id)
     ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
