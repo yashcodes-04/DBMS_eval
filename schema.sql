@@ -1,12 +1,10 @@
 -- ============================================================================
--- Kairos: Student & Recruiter Part-Time Job & Skill Exchange Portal
--- Normalized Relational Database Schema (3NF) - MySQL 8.0+
+-- Kairos: Student & Recruiter Part-Time Job Portal
+-- Normalized Relational Database Schema (3NF / BCNF) - MySQL 8.0+
 -- ============================================================================
 
 DROP DATABASE IF EXISTS kairos_db;
-CREATE DATABASE kairos_db
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE kairos_db;
 
 USE kairos_db;
 
@@ -21,7 +19,7 @@ CREATE TABLE users (
   role          ENUM('Student', 'Recruiter') NOT NULL,
   created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT uq_users_email UNIQUE (email)
-) ENGINE=InnoDB;
+);
 
 -- ----------------------------------------------------------------------------
 -- 2. STUDENTS (Subtype of USERS, 1:1)
@@ -38,7 +36,7 @@ CREATE TABLE students (
   CONSTRAINT fk_students_user
     FOREIGN KEY (student_id) REFERENCES users(user_id)
     ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB;
+);
 
 -- ----------------------------------------------------------------------------
 -- 3. RECRUITERS (Subtype of USERS, 1:1)
@@ -51,24 +49,10 @@ CREATE TABLE recruiters (
   CONSTRAINT fk_recruiters_user
     FOREIGN KEY (recruiter_id) REFERENCES users(user_id)
     ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB;
+);
 
 -- ----------------------------------------------------------------------------
--- 4. STUDENT SKILLS (1NF Atomic Multi-Valued Attribute Resolution, 1:N)
--- ----------------------------------------------------------------------------
-CREATE TABLE student_skills (
-  skill_id   BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  student_id BIGINT UNSIGNED NOT NULL,
-  skill_name VARCHAR(80) NOT NULL,
-  CONSTRAINT uq_student_skill UNIQUE (student_id, skill_name),
-  CONSTRAINT fk_skill_student
-    FOREIGN KEY (student_id) REFERENCES students(student_id)
-    ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB;
-
-
--- ----------------------------------------------------------------------------
--- 5. JOBS (1:N with RECRUITERS)
+-- 4. JOBS (1:N with RECRUITERS)
 -- ----------------------------------------------------------------------------
 CREATE TABLE jobs (
   job_id         BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -87,10 +71,10 @@ CREATE TABLE jobs (
   CONSTRAINT fk_jobs_recruiter
     FOREIGN KEY (recruiter_id) REFERENCES recruiters(recruiter_id)
     ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB;
+);
 
 -- ----------------------------------------------------------------------------
--- 6. APPLICATIONS (M:N Resolution between JOBS & STUDENTS)
+-- 5. APPLICATIONS (M:N Resolution between JOBS & STUDENTS)
 -- ----------------------------------------------------------------------------
 CREATE TABLE applications (
   application_id      BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -108,50 +92,6 @@ CREATE TABLE applications (
   CONSTRAINT fk_app_student
     FOREIGN KEY (student_id) REFERENCES students(student_id)
     ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB;
+);
 
 
--- ----------------------------------------------------------------------------
--- 7. SKILL SESSIONS (Peer-to-Peer Workshops Hosted by Students, 1:N)
--- ----------------------------------------------------------------------------
-CREATE TABLE skill_sessions (
-  session_id       BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  host_student_id  BIGINT UNSIGNED NOT NULL,
-  title            VARCHAR(160) NOT NULL,
-  topic            ENUM('Development', 'Design', 'Career') NOT NULL,
-  level            ENUM('Beginner', 'Intermediate', 'All levels') NOT NULL,
-  schedule_time    VARCHAR(80) NOT NULL,
-  duration_minutes INT NOT NULL,
-  seats            INT NOT NULL,
-  fee_inr          INT NOT NULL DEFAULT 99,
-  color_tag        VARCHAR(30) NOT NULL DEFAULT 'teal',
-  description      TEXT NOT NULL,
-  meeting_link     VARCHAR(500) NULL,
-  created_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT chk_session_duration CHECK (duration_minutes BETWEEN 1 AND 720),
-  CONSTRAINT chk_session_seats    CHECK (seats BETWEEN 0 AND 20),
-  CONSTRAINT chk_session_fee      CHECK (fee_inr BETWEEN 9 AND 299),
-  CONSTRAINT fk_session_host
-    FOREIGN KEY (host_student_id) REFERENCES students(student_id)
-    ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB;
-
--- ----------------------------------------------------------------------------
--- 8. SESSION BOOKINGS (Students Booking Skill Sessions, 1:N)
--- ----------------------------------------------------------------------------
-CREATE TABLE session_bookings (
-  booking_id          BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  session_id          BIGINT UNSIGNED NOT NULL,
-  student_id          BIGINT UNSIGNED NOT NULL,
-  booking_status      ENUM('Booked', 'Cancelled') NOT NULL DEFAULT 'Booked',
-  razorpay_payment_id VARCHAR(100) NULL,
-  amount_paid         DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
-  booked_at           TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT chk_booking_amount CHECK (amount_paid >= 0),
-  CONSTRAINT fk_booking_session
-    FOREIGN KEY (session_id) REFERENCES skill_sessions(session_id)
-    ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT fk_booking_student
-    FOREIGN KEY (student_id) REFERENCES students(student_id)
-    ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB;

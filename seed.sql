@@ -81,21 +81,7 @@ INSERT INTO recruiters (recruiter_id, company_name, job_title, industry) VALUES
   (30, 'CampusKart',      'Founder',            'E-Commerce');
 
 -- ----------------------------------------------------------------------------
--- 4. STUDENT SKILLS (25 rows)
--- ----------------------------------------------------------------------------
-INSERT INTO student_skills (student_id, skill_name) VALUES
-  (1, 'React'), (1, 'JavaScript'), (1, 'CSS'), (1, 'SQL'),
-  (2, 'Figma'), (2, 'UI Design'), (2, 'Canva'),
-  (3, 'JavaScript'), (3, 'React'), (3, 'DSA'),
-  (4, 'Communication'), (4, 'Content Strategy'),
-  (5, 'Node.js'), (5, 'MySQL'), (5, 'Express'),
-  (6, 'Figma'), (6, 'Tailwind'),
-  (7, 'TypeScript'), (7, 'MySQL'),
-  (8, 'Copywriting'), (9, 'Python'), (10, 'Excel'),
-  (11, 'IoT'), (12, 'Playwright'), (13, 'SQL');
-
--- ----------------------------------------------------------------------------
--- 5. JOBS (20 rows)
+-- 4. JOBS (20 rows)
 -- ----------------------------------------------------------------------------
 INSERT INTO jobs (job_id, recruiter_id, title, work_type, location, hours_per_week, pay_rate, vacancies, description, status) VALUES
   (1,  21, 'Frontend Developer',        'Hybrid',  'Village Jansla, near Chitkara University', '15-20 hours', 250.00, 1, 'Develop frontend UI using React and AI tools with clean design sense.', 'Active'),
@@ -120,7 +106,7 @@ INSERT INTO jobs (job_id, recruiter_id, title, work_type, location, hours_per_we
   (20, 30, 'Marketplace Support Rep',   'Remote',  'Remote',                                   '5-10 hours',  155.00, 0, 'Resolve student order queries via chat.',                               'Paused');
 
 -- ----------------------------------------------------------------------------
--- 7. APPLICATIONS (25 rows)
+-- 5. APPLICATIONS (25 rows)
 -- ----------------------------------------------------------------------------
 INSERT INTO applications (application_id, job_id, student_id, status, auto_rejected, rejected_reason, decision_email_sent) VALUES
   (1,  1,  1,  'Applied',  FALSE, NULL, FALSE),
@@ -148,55 +134,3 @@ INSERT INTO applications (application_id, job_id, student_id, status, auto_rejec
   (23, 17, 13, 'Applied',  FALSE, NULL, FALSE),
   (24, 20, 19, 'Accepted', FALSE, NULL, TRUE),
   (25, 20, 11, 'Rejected', TRUE,  'All vacancies filled', TRUE);
-
--- ----------------------------------------------------------------------------
--- 6. SKILL SESSIONS (20 rows)
--- ----------------------------------------------------------------------------
-INSERT INTO skill_sessions (session_id, host_student_id, title, topic, level, schedule_time, duration_minutes, seats, fee_inr, color_tag, description, meeting_link) VALUES
-  (101, 1,  'React hooks, made practical',      'Development', 'Intermediate', 'Wednesday · 5:00 PM', 60,  3, 99,  'teal',  'Build a counter and learn useState, useEffect, and custom hooks.', ''),
-  (102, 2,  'Figma for first portfolios',       'Design',      'Beginner',     'Saturday · 11:00 AM', 75,  4, 99,  'gold',  'Design your first clean portfolio screen step-by-step in Figma.', 'https://meet.google.com/kairos-figma-102'),
-  (103, 3,  'JavaScript interview patterns',    'Development', 'Intermediate', 'Sunday · 4:00 PM',    60,  2, 199, 'blue',  'Practice array, string, and object problems for student interviews.', ''),
-  (104, 4,  'Build your personal brand',        'Career',      'All levels',   'Monday · 6:30 PM',    45,  7, 199, 'coral', 'Turn your projects into a recruiter-ready personal brand.', ''),
-  (105, 5,  'REST APIs with Node & Express',    'Development', 'Beginner',     'Tuesday · 7:00 PM',   90,  5, 149, 'teal',  'Create clean CRUD routes with validation and error handling.', ''),
-  (106, 6,  'Design Systems & Tokens',          'Design',      'Intermediate', 'Thursday · 5:30 PM',  60,  6, 129, 'gold',  'Structure reusable color, spacing, and typography tokens.', ''),
-  (107, 7,  'SQL Joins & Query Tuning',         'Development', 'Intermediate', 'Friday · 6:00 PM',    75,  4, 149, 'blue',  'Master INNER/LEFT JOINs, indexes, and EXPLAIN plans.', 'https://meet.google.com/kairos-sql-107'),
-  (108, 8,  'Technical Writing for Devs',       'Career',      'All levels',   'Saturday · 3:00 PM',  45,  8, 49,  'coral', 'Write clear READMEs, architecture docs, and case studies.', ''),
-  (109, 9,  'Python Data Cleaning Basics',      'Development', 'Beginner',     'Sunday · 11:00 AM',   60,  5, 99,  'teal',  'Clean CSV datasets quickly with pandas and Python.', ''),
-  (110, 10, 'Excel Formulas for Analysts',      'Career',      'Beginner',     'Monday · 5:00 PM',    60,  6, 79,  'gold',  'Learn XLOOKUP, pivot tables, and conditional formatting.', ''),
-  (111, 11, 'IoT Dashboards with WebSockets',   'Development', 'Intermediate', 'Tuesday · 6:00 PM',   90,  3, 199, 'blue',  'Stream live sensor data from ESP32 to a React chart.', ''),
-  (112, 12, 'Playwright E2E Testing',           'Development', 'Beginner',     'Wednesday · 7:30 PM', 60,  4, 119, 'teal',  'Write reliable browser tests for login and checkout flows.', ''),
-  (113, 13, 'Database Normalization (1NF-3NF)',   'Development', 'Beginner',     'Thursday · 4:30 PM',  60,  6, 89,  'blue',  'Convert raw tables into clean 3NF relational schemas.', ''),
-  (114, 14, 'Prototyping Micro-Interactions',   'Design',      'Intermediate', 'Friday · 5:00 PM',    60,  5, 139, 'gold',  'Animate cards, drawers, and transitions in Figma.', ''),
-  (115, 15, 'Mobile UI with React Native',      'Development', 'Beginner',     'Saturday · 5:00 PM',  90,  4, 179, 'teal',  'Build your first cross-platform mobile screen.', ''),
-  (116, 16, 'Docker for Student Projects',      'Development', 'Beginner',     'Sunday · 6:00 PM',    60,  5, 129, 'blue',  'Containerize a React frontend and SQL database.', ''),
-  (117, 17, 'Sliding Window & Two Pointers',    'Development', 'Intermediate', 'Monday · 8:00 PM',    75,  6, 149, 'teal',  'Solve top array interview questions systematically.', ''),
-  (118, 18, 'SEO & Growth for Startups',        'Career',      'All levels',   'Tuesday · 5:00 PM',   45,  8, 69,  'coral', 'Practical keyword research and landing page optimization.', ''),
-  (119, 19, 'Accessible CSS & ARIA Patterns',   'Design',      'Intermediate', 'Wednesday · 6:00 PM', 60,  5, 99,  'gold',  'Build keyboard-friendly modals, tabs, and forms.', ''),
-  (120, 20, 'AI Workflows for Productivity',    'Career',      'All levels',   'Saturday · 7:00 PM',  45,  10, 59, 'coral', 'Use AI assistants effectively for research and code reviews.', '');
-
--- ----------------------------------------------------------------------------
--- 7. SESSION BOOKINGS (22 rows)
--- ----------------------------------------------------------------------------
-INSERT INTO session_bookings (booking_id, session_id, student_id, booking_status, razorpay_payment_id, amount_paid) VALUES
-  (501, 101, 2,  'Booked',    'pay_demo_501', 99.00),
-  (502, 102, 1,  'Booked',    'pay_demo_502', 99.00),
-  (503, 103, 1,  'Booked',    'pay_demo_503', 199.00),
-  (504, 104, 5,  'Booked',    'pay_demo_504', 199.00),
-  (505, 105, 1,  'Booked',    'pay_demo_505', 149.00),
-  (506, 106, 2,  'Booked',    'pay_demo_506', 129.00),
-  (507, 107, 1,  'Booked',    'pay_demo_507', 149.00),
-  (508, 107, 5,  'Booked',    'pay_demo_508', 149.00),
-  (509, 108, 3,  'Booked',    'pay_demo_509', 49.00),
-  (510, 109, 13, 'Booked',    'pay_demo_510', 99.00),
-  (511, 110, 4,  'Booked',    'pay_demo_511', 79.00),
-  (512, 111, 7,  'Booked',    'pay_demo_512', 199.00),
-  (513, 112, 19, 'Booked',    'pay_demo_513', 119.00),
-  (514, 113, 9,  'Booked',    'pay_demo_514', 89.00),
-  (515, 114, 6,  'Booked',    'pay_demo_515', 139.00),
-  (516, 115, 12, 'Booked',    'pay_demo_516', 179.00),
-  (517, 116, 5,  'Booked',    'pay_demo_517', 129.00),
-  (518, 117, 3,  'Booked',    'pay_demo_518', 149.00),
-  (519, 101, 6,  'Cancelled', 'pay_demo_519', 99.00),
-  (520, 103, 7,  'Cancelled', 'pay_demo_520', 199.00),
-  (521, 105, 12, 'Cancelled', 'pay_demo_521', 149.00),
-  (522, 113, 18, 'Cancelled', 'pay_demo_522', 89.00);
